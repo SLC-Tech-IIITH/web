@@ -38,3 +38,16 @@ export function billsStateLabel(state) {
 export function locationLabel(location) {
   return { name: locationMap[location] };
 }
+
+/**
+ * Format one location enum value, or a list of them, as readable text
+ * (e.g. ["amphi", "music_room"] -> "Amphitheatre, Music Room").
+ * Unknown values fall back to the raw value with underscores replaced.
+ */
+export function formatLocations(locations) {
+  const list = Array.isArray(locations) ? locations : [locations];
+  return list
+    .filter(Boolean)
+    .map((l) => locationLabel(l).name ?? String(l).replaceAll("_", " "))
+    .join(", ");
+}

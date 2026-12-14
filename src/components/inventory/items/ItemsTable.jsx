@@ -11,6 +11,7 @@ import { DataGrid, GridLogicOperator } from "@mui/x-data-grid";
 
 import { useAuth } from "components/AuthProvider";
 import { clubQuickFilter } from "utils/clubSearch";
+import { formatLocations } from "utils/formatEvent";
 
 import { adjustAvailableQtyAction } from "actions/inventory/items/qty/server_action";
 
@@ -159,8 +160,8 @@ export default function ItemsTable({
             field: "currentLocation",
             headerName: "Location",
             flex: 3,
-            valueGetter: (value) =>
-              Array.isArray(value) ? value.join(", ") : value || "",
+            // formatted so the quick filter / sort also match the shown label
+            valueGetter: (value) => formatLocations(value),
             renderCell: ({ value }) => (
               <Typography
                 variant="body2"

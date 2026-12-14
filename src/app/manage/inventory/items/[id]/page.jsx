@@ -13,6 +13,7 @@ import { GET_USER } from "gql/queries/auth";
 import { GET_ACTIVE_CLUBS } from "gql/queries/clubs";
 import { GET_ALL_TRANSACTIONS, GET_FULL_ITEM } from "gql/queries/inventory";
 import { getFile } from "utils/files";
+import { formatLocations } from "utils/formatEvent";
 
 import ActionPalette from "components/ActionPalette";
 import { DeleteItem, EditItem } from "components/inventory/items/ItemActions";
@@ -202,9 +203,7 @@ export default async function ManageInventoryItemID(props) {
                 Current Location
               </Typography>
               <Typography variant="body1">
-                {Array.isArray(item?.currentLocation)
-                  ? (item.currentLocation).join(", ")
-                  : (item?.currentLocation) || "—"}
+                {formatLocations(item?.currentLocation) || "—"}
               </Typography>
             </Grid>
 

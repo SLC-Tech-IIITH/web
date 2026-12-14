@@ -122,7 +122,7 @@ export default function TranPOC({ control, cid, hasPhone, setHasPhone }) {
                 value={
                   optional
                     ? "No members listed, a point of contact is not needed"
-                    : "No approved current members found. Please add members to the club or wait for approval."
+                    : "No members found, Please add members to the club"
                 }
                 variant="outlined"
                 fullWidth

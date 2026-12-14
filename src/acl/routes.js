@@ -55,7 +55,6 @@ const routes = {
 
   "/manage/gallery": ["cc", "slo"],
 
-  "/manage/inventory": ["cc", "club", "slo"],
   "/manage/inventory/recent": ["cc", "club", "slo"],
   "/manage/inventory/items": ["cc", "club", "slo"],
   "/manage/inventory/items/new": ["cc", "slo"], // has to be higher to not conflict with :id

@@ -9,6 +9,7 @@ import {
   GET_FULL_TRANSACTION,
 } from "gql/queries/inventory";
 import { getFile } from "utils/files";
+import { formatLocations } from "utils/formatEvent";
 
 import ActionPalette from "components/ActionPalette";
 import ButtonLink from "components/Link";
@@ -220,7 +221,7 @@ export default async function ManageTransactionID(props) {
                 Storage location
               </Typography>
               <Typography variant="body1">
-                {transaction?.storageLocation?.replaceAll("_", " ") || "—"}
+                {formatLocations(transaction?.storageLocation) || "—"}
               </Typography>
             </Grid>
 
