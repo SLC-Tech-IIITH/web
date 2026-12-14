@@ -54,6 +54,11 @@ export const locationMap = {
   sm32: "SM-32, KRB",
   lm34: "LM-34, KRB",
   d101: "D101, T-Hub",
+  // inventory storage rooms (Storage_Location enum in subgraphs/items);
+  vindhya: "Vindhya Storage Room",
+  himalaya: "Himalaya Storage Room",
+  music_room: "Music Room",
+  astro_lab: "Astro Lab",
   other: "Other",
 };
 
