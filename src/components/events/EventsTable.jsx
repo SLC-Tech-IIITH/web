@@ -16,6 +16,7 @@ import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { DataGrid, GridLogicOperator } from "@mui/x-data-grid";
 
+import CellLink from "components/CellLink";
 import ConfirmDialog from "components/ConfirmDialog";
 import Icon from "components/Icon";
 import Tag from "components/Tag";
@@ -97,15 +98,19 @@ export default function EventsTable({
             field: "code",
             headerName: "Event Code",
             flex: 3,
-            renderCell: ({ value }) => (
-              <Typography
-                variant="body2"
-                sx={{
-                  color: "text.disabled",
-                }}
-              >
-                {value}
-              </Typography>
+            renderCell: ({ value, row }) => (
+              <CellLink href={`/manage/events/${row._id}`} target="_blank">
+                {
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: "text.disabled",
+                    }}
+                  >
+                    {value}
+                  </Typography>
+                }
+              </CellLink>
             ),
             display: "flex",
           },
@@ -114,62 +119,65 @@ export default function EventsTable({
       field: "name",
       headerName: "Name",
       flex: isMobile ? null : 5,
-      renderCell: ({ value, row }) =>
-        value ? (
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              width: "100%",
-              overflow: "hidden",
-            }}
-          >
-            {row.sponsor && row.sponsor.length > 0 ? (
-              <Tooltip title="Event has sponsors" arrow>
-                <Icon
-                  sx={{
-                    mr: 0.5,
-                    flexShrink: 0,
-                  }}
-                  variant={"paid-rounded"}
-                  color="#FFC046"
-                />
-              </Tooltip>
-            ) : row.budget && row.budget.length > 0 ? (
-              <Tooltip title="Event requires budget" arrow>
-                <Icon
-                  sx={{
-                    mr: 0.5,
-                    flexShrink: 0,
-                  }}
-                  variant={"paid-rounded"}
-                />
-              </Tooltip>
-            ) : null}
+      renderCell: ({ value, row }) => (
+        <CellLink href={`/manage/events/${row._id}`} target="_blank">
+          {value ? (
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                width: "100%",
+                overflow: "hidden",
+              }}
+            >
+              {row.sponsor && row.sponsor.length > 0 ? (
+                <Tooltip title="Event has sponsors" arrow>
+                  <Icon
+                    sx={{
+                      mr: 0.5,
+                      flexShrink: 0,
+                    }}
+                    variant={"paid-rounded"}
+                    color="#FFC046"
+                  />
+                </Tooltip>
+              ) : row.budget && row.budget.length > 0 ? (
+                <Tooltip title="Event requires budget" arrow>
+                  <Icon
+                    sx={{
+                      mr: 0.5,
+                      flexShrink: 0,
+                    }}
+                    variant={"paid-rounded"}
+                  />
+                </Tooltip>
+              ) : null}
+              <Typography
+                variant="body2"
+                sx={{
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                  minWidth: 0, // Allow text to shrink
+                }}
+              >
+                {value}
+              </Typography>
+            </Box>
+          ) : (
             <Typography
               variant="body2"
               sx={{
                 overflow: "hidden",
                 textOverflow: "ellipsis",
                 whiteSpace: "nowrap",
-                minWidth: 0, // Allow text to shrink
               }}
             >
               {value}
             </Typography>
-          </Box>
-        ) : (
-          <Typography
-            variant="body2"
-            sx={{
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {value}
-          </Typography>
-        ),
+          )}
+        </CellLink>
+      ),
       display: "flex",
     },
     ...(isMobile
@@ -185,17 +193,21 @@ export default function EventsTable({
               row?.clubid,
               row?.clubName,
             ]),
-            renderCell: ({ value }) => (
-              <Typography
-                variant="body2"
-                sx={{
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {value}
-              </Typography>
+            renderCell: ({ value, row }) => (
+              <CellLink href={`/manage/events/${row._id}`} target="_blank">
+                {
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {value}
+                  </Typography>
+                }
+              </CellLink>
             ),
             display: "flex",
           },
@@ -207,17 +219,25 @@ export default function EventsTable({
             headerAlign: "center",
             valueGetter: (value, row) => row.datetimeperiod[0],
             valueFormatter: (value, row) => ISOtoHuman(value),
-            renderCell: ({ formattedValue }) => (
-              <Typography
-                variant="body2"
-                sx={{
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap",
-                }}
+            renderCell: ({ formattedValue, row }) => (
+              <CellLink
+                href={`/manage/events/${row._id}`}
+                target="_blank"
+                align="center"
               >
-                {formattedValue}
-              </Typography>
+                {
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {formattedValue}
+                  </Typography>
+                }
+              </CellLink>
             ),
             display: "flex",
           },
@@ -233,34 +253,42 @@ export default function EventsTable({
         requested: row.location.length > 0,
         approved: row.status.room,
       }),
-      renderCell: ({ value }) => (
-        <Tooltip
-          title={
-            !value.requested
-              ? "No venue requested"
-              : !value.approved
-                ? "Venue requested, pending approval"
-                : "Venue approved"
-          }
-          arrow
+      renderCell: ({ value, row }) => (
+        <CellLink
+          href={`/manage/events/${row._id}`}
+          target="_blank"
+          align="center"
         >
-          <Icon
-            sx={{
-              color: !value.requested
-                ? "secondary.main"
-                : !value.approved
-                  ? "warning.main"
-                  : "success.main",
-            }}
-            variant={
-              !value.requested
-                ? "remove-rounded"
-                : !value.approved
-                  ? "refresh-rounded"
-                  : "check"
-            }
-          />
-        </Tooltip>
+          {
+            <Tooltip
+              title={
+                !value.requested
+                  ? "No venue requested"
+                  : !value.approved
+                    ? "Venue requested, pending approval"
+                    : "Venue approved"
+              }
+              arrow
+            >
+              <Icon
+                sx={{
+                  color: !value.requested
+                    ? "secondary.main"
+                    : !value.approved
+                      ? "warning.main"
+                      : "success.main",
+                }}
+                variant={
+                  !value.requested
+                    ? "remove-rounded"
+                    : !value.approved
+                      ? "refresh-rounded"
+                      : "check"
+                }
+              />
+            </Tooltip>
+          }
+        </CellLink>
       ),
       display: "flex",
       sortComparator: (v1, v2) => {
@@ -280,7 +308,7 @@ export default function EventsTable({
         start: row.datetimeperiod[0],
         end: row.datetimeperiod[1],
       }),
-      renderCell: ({ value }) => {
+      renderCell: ({ value, row }) => {
         // change state to 'completed' if it has been approved and is in the past
         if (value.state === "approved" && new Date(value.start) < new Date()) {
           if (new Date(value.end) < new Date()) value.state = "completed";
@@ -288,16 +316,22 @@ export default function EventsTable({
         }
 
         return (
-          <Tag
-            label={stateLabel(value.state).shortName}
-            color={stateLabel(value.state).color}
-            sx={{
-              my: 2,
-              maxWidth: "100%",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-            }}
-          />
+          <CellLink
+            href={`/manage/events/${row._id}`}
+            target="_blank"
+            align="center"
+          >
+            <Tag
+              label={stateLabel(value.state).shortName}
+              color={stateLabel(value.state).color}
+              sx={{
+                my: 2,
+                maxWidth: "100%",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            />
+          </CellLink>
         );
       },
       sortComparator: (v1, v2) => {
@@ -443,9 +477,15 @@ export default function EventsTable({
             hideClub ? columns.filter((c) => c.field !== "club") : columns
           }
           getRowId={(r) => r._id}
-          onRowClick={(params) =>
-            router.push(`/manage/events/${params.row._id}`)
-          }
+          onRowClick={(params, muiEvent) => {
+            if (muiEvent.target.closest("a")) return;
+
+            window.open(
+              `/manage/events/${params.row._id}`,
+              "_blank",
+              "noopener,noreferrer",
+            );
+          }}
           disableRowSelectionOnClick
           initialState={{
             sorting: {
