@@ -369,7 +369,10 @@ export default async function ManageEventID(props) {
           </Grid>
         </Grid>
         {/* show Approval status */}
-        {EventApprovalStatus(event?.status, event?.clubCategory != "club")}
+        <EventApprovalStatus
+          status={event?.status}
+          isStudentBodyEvent={event?.clubCategory !== "club"}
+        />
         {/* show post event information */}
         {["cc", "club", "slo"].includes(user?.role) &&
           EventBillStatus(event, eventBillsData?.eventBills || null, user?.uid)}

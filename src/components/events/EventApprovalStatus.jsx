@@ -5,51 +5,26 @@ import { Box, Divider, Grid, Typography } from "@mui/material";
 import { getClient } from "gql/client";
 import { GET_USER } from "gql/queries/auth";
 
+async function getTimelineName(uid) {
+  if (uid == null) return "";
+
+  const { data } = await getClient().query(GET_USER, { userInput: { uid } });
+  const profile = data?.userProfile;
+  return (
+    [profile?.firstName, profile?.lastName].filter(Boolean).join(" ") || uid
+  );
+}
+
 export default async function EventApprovalStatus({
   status,
   isStudentBodyEvent = false,
 }) {
-  // Fetch user data for approvers
-  let lastEditeduser = "";
-  let deletedBy = "";
-  let ccApprover = "";
-  let slcApprover = "";
-
-  if (status?.lastUpdatedBy != null) {
-    const client = getClient();
-    const { data } = await client.query({
-      query: GET_USER,
-      variables: { uid: status.lastUpdatedBy },
-    });
-    lastEditeduser = data?.user?.name || "";
-  }
-
-  if (status?.deletedBy != null) {
-    const client = await getClient();
-    const { data } = await client.query({
-      query: GET_USER,
-      variables: { uid: status.deletedBy },
-    });
-    deletedBy = data?.user?.name || "";
-  }
-
-  if (status?.ccApprover != null) {
-    const client = await getClient();
-    const { data } = await client.query({
-      query: GET_USER,
-      variables: { uid: status.ccApprover },
-    });
-    ccApprover = data?.user?.name || "";
-  }
-
-  if (status?.slcApprover != null) {
-    const client = await getClient();
-    const { data } = await client.query({
-      query: GET_USER,
-      variables: { uid: status.slcApprover },
-    });
-    slcApprover = data?.user?.name || "";
-  }
+  const [lastEditedUser, deletedBy, ccApprover, slcApprover] = await Promise.all([
+    getTimelineName(status?.lastUpdatedBy),
+    getTimelineName(status?.deletedBy),
+    getTimelineName(status?.ccApprover),
+    getTimelineName(status?.slcApprover),
+  ]);
 
   // Build timeline rows based on conditions
   const timelineRows = [];
@@ -66,7 +41,7 @@ export default async function EventApprovalStatus({
 
   // Show Last Edited By if available
   if (status?.lastUpdatedBy != null) {
-    timelineRows.push(["Last Edited By", lastEditeduser, false]);
+    timelineRows.push(["Last Edited By", lastEditedUser, false]);
   }
 
   // Add the creationTime row
